@@ -33,7 +33,16 @@ export const LABELS = {
       "lineSpacing": "Distance between flight lines",
       "perHectare": "Photos per hectare (≈)",
       "photosTotal": "Photos for the area (≈)",
-      "overlapInvalid": "Overlap must be between 0 and 94 %."
+      "overlapInvalid": "Overlap must be between 0 and 94 %.",
+      "speed": "Flight speed (m/s)",
+      "speedHint": "Leave empty to skip the mission estimate",
+      "batteryMin": "Usable minutes per battery",
+      "batteryMinHint": "With your landing reserve taken off",
+      "photoInterval": "Time between photos",
+      "pathLength": "Flight lines length (≈)",
+      "missionTime": "Time on the lines (≈)",
+      "batteries": "Batteries needed (≈)",
+      "missionNote": "The mission estimate counts the flight lines only. Turns, the flight to and from the area and edge margins come on top, so plan a reserve."
     }
   },
   "ro": {
@@ -69,7 +78,16 @@ export const LABELS = {
       "lineSpacing": "Distanța dintre liniile de zbor",
       "perHectare": "Fotografii pe hectar (≈)",
       "photosTotal": "Fotografii pentru suprafață (≈)",
-      "overlapInvalid": "Suprapunerea trebuie să fie între 0 și 94 %."
+      "overlapInvalid": "Suprapunerea trebuie să fie între 0 și 94 %.",
+      "speed": "Viteza de zbor (m/s)",
+      "speedHint": "Lasă gol ca să sari peste estimarea misiunii",
+      "batteryMin": "Minute utilizabile pe baterie",
+      "batteryMinHint": "După ce ai scăzut rezerva de aterizare",
+      "photoInterval": "Timp între fotografii",
+      "pathLength": "Lungimea liniilor de zbor (≈)",
+      "missionTime": "Timp pe linii (≈)",
+      "batteries": "Baterii necesare (≈)",
+      "missionNote": "Estimarea misiunii numără doar liniile de zbor. Întoarcerile, drumul până la zonă și înapoi și marginile se adaugă, așa că planifică o rezervă."
     }
   }
 } as const;

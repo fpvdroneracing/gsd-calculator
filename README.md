@@ -1,6 +1,6 @@
 # GSD Calculator for Drone Mapping
 
-Ground sample distance (GSD) calculator for drone mapping: GSD, flight height, photo footprint, spacing and photo count.
+Ground sample distance (GSD) calculator for drone mapping: GSD, flight height, photo footprint, spacing, photo count, mission time and batteries.
 
 This is the maths behind the free [GSD calculator](https://fpvdrone.racing/tools/gsd-calculator) on fpvdrone.racing, published as plain TypeScript with tests so anyone can read it, check it and reuse it. Texts and number formats are available in English and Romanian.
 
@@ -20,6 +20,7 @@ Real results can differ. They depend on:
 - Wind, GPS accuracy and how well the drone holds its height and line.
 - Your mapping app and processing settings. GSD is not positional accuracy: that needs ground control points or RTK and a survey workflow.
 - The photo count is a rough minimum; edges, turns and extra lines add more.
+- The mission time counts the flight lines only: turns, the flight to and from the area, wind and battery swaps add more, and your camera must be able to shoot at the interval shown.
 
 Any app built on this code should show this list and the note next to the numbers, as the site does. `report()` returns both.
 
@@ -38,7 +39,7 @@ node examples/run.mjs
 ```js
 import { report } from "./dist/index.js";
 
-const r = report({ camera: "phantom4rtk", mode: "height", heightM: 100 });
+const r = report({ camera: "phantom4rtk", mode: "height", heightM: 100, areaHa: 10, speedMs: 8, minutesPerBattery: 25 });
 for (const row of r.rows) console.log(`${row.label}: ${row.value}`);
 console.log(r.disclaimer);
 ```
@@ -52,7 +53,11 @@ Photo footprint on the ground: 150.0 × 100.0 m
 Distance between photos: 25.0 m
 Distance between flight lines: 52.5 m
 Photos per hectare (≈): 8
-Photos for the area (≈): 8
+Photos for the area (≈): 76
+Time between photos: 3.1 s
+Flight lines length (≈): 1.90 km
+Time on the lines (≈): 4.0 min
+Batteries needed (≈): 1
 This calculator gives an estimate for planning only. Check the plan in your flight app and the camera maker's specifications. It is not a survey: cadastral and legal measurements require a licensed surveyor. fpvdrone.racing accepts no liability for decisions or results based on these numbers.
 ```
 
@@ -69,6 +74,8 @@ This calculator gives an estimate for planning only. Check the plan in your flig
 | `frontOverlapPct` | number, optional | Front overlap, 0–94. Default 75 |
 | `sideOverlapPct` | number, optional | Side overlap, 0–94. Default 65 |
 | `areaHa` | number, optional | Area to map, hectares. Default 1 |
+| `speedMs` | number, optional | Flight speed, m/s. With `minutesPerBattery` it adds the mission estimate |
+| `minutesPerBattery` | number, optional | Usable minutes of one battery |
 
 `computeGsd(input)` returns the raw values without rounding. The single formulas in [`src/gsd.ts`](src/gsd.ts) are pure functions with no dependencies.
 
@@ -79,6 +86,7 @@ This calculator gives an estimate for planning only. Check the plan in your flig
 - GSD = sensor width (mm) × flight height (m) × 100 ÷ (real focal length (mm) × image width (px)). This is the formula published by photogrammetry software makers such as Pix4D.
 - Use the real focal length of the lens, not the 35 mm equivalent printed in most drone brochures; the equivalent value gives a wrong GSD.
 - With front and side overlap, the distance between photos is the photo's ground height × (1 − front overlap), and between flight lines the ground width × (1 − side overlap). The calculator assumes the long side of the image runs across the flight line.
+- For an area, the length of the flight lines is about the area ÷ the distance between lines. Time on the lines = that length ÷ flight speed, the time between photos = the distance between photos ÷ speed, and the batteries needed = that time ÷ the usable minutes of one battery, rounded up.
 
 Sources:
 
@@ -97,12 +105,14 @@ npm test
 
 ## Related
 
-All five calculators, an MCP server for AI assistants and a Chrome extension live in [fpv-calculators](https://github.com/fpvdroneracing/fpv-calculators). The other calculators on their own:
+All seven calculators, an MCP server for AI assistants and a Chrome extension live in [fpv-calculators](https://github.com/fpvdroneracing/fpv-calculators). The other calculators on their own:
 
 - [ND Filter Calculator for Drone Video](https://github.com/fpvdroneracing/nd-filter-calculator)
 - [FPV Range Calculator](https://github.com/fpvdroneracing/fpv-range-calculator)
 - [Drone Flight Time Calculator](https://github.com/fpvdroneracing/drone-flight-time-calculator)
 - [Motor KV Calculator: KV to RPM and Tip Speed](https://github.com/fpvdroneracing/motor-kv-calculator)
+- [LiPo Battery Calculator](https://github.com/fpvdroneracing/lipo-battery-calculator)
+- [Thrust-to-Weight Ratio Calculator for Drones](https://github.com/fpvdroneracing/thrust-to-weight-calculator)
 
 ## Privacy
 

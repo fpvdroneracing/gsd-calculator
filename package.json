@@ -1,7 +1,7 @@
 {
   "name": "gsd-calculator",
-  "version": "1.0.0",
-  "description": "Ground sample distance (GSD) calculator for drone mapping: GSD, flight height, photo footprint, spacing and photo count. TypeScript, tested, EN + RO.",
+  "version": "1.1.0",
+  "description": "Ground sample distance (GSD) calculator for drone mapping: GSD, flight height, photo footprint, spacing, photo count, mission time and batteries. TypeScript, tested.",
   "type": "module",
   "license": "MIT",
   "author": "fpvdrone.racing (https://fpvdrone.racing/)",

@@ -11,7 +11,201 @@
         "heightM": 100,
         "frontOverlapPct": 75,
         "sideOverlapPct": 65,
-        "areaHa": 1
+        "areaHa": 1,
+        "speedMs": 8,
+        "minutesPerBattery": 25
+      },
+      "rows": [
+        {
+          "label": "GSD",
+          "value": "2.74 cm/px"
+        },
+        {
+          "label": "Flight height",
+          "value": "100.0 m"
+        },
+        {
+          "label": "Photo footprint on the ground",
+          "value": "150.0 × 100.0 m"
+        },
+        {
+          "label": "Distance between photos",
+          "value": "25.0 m"
+        },
+        {
+          "label": "Distance between flight lines",
+          "value": "52.5 m"
+        },
+        {
+          "label": "Photos per hectare (≈)",
+          "value": "8"
+        },
+        {
+          "label": "Photos for the area (≈)",
+          "value": "8"
+        },
+        {
+          "label": "Time between photos",
+          "value": "3.1 s"
+        },
+        {
+          "label": "Flight lines length (≈)",
+          "value": "0.19 km"
+        },
+        {
+          "label": "Time on the lines (≈)",
+          "value": "0.4 min"
+        },
+        {
+          "label": "Batteries needed (≈)",
+          "value": "1"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "The mission estimate counts the flight lines only. Turns, the flight to and from the area and edge margins come on top, so plan a reserve."
+      ]
+    },
+    {
+      "id": "gsd-target",
+      "locale": "en",
+      "input": {
+        "camera": "mavic3e",
+        "mode": "gsd",
+        "targetGsdCm": 1.5,
+        "frontOverlapPct": 80,
+        "sideOverlapPct": 70,
+        "areaHa": 12.5,
+        "speedMs": 8,
+        "minutesPerBattery": 25
+      },
+      "rows": [
+        {
+          "label": "GSD",
+          "value": "1.50 cm/px"
+        },
+        {
+          "label": "Flight height",
+          "value": "56.1 m"
+        },
+        {
+          "label": "Photo footprint on the ground",
+          "value": "79.2 × 59.3 m"
+        },
+        {
+          "label": "Distance between photos",
+          "value": "11.9 m"
+        },
+        {
+          "label": "Distance between flight lines",
+          "value": "23.8 m"
+        },
+        {
+          "label": "Photos per hectare (≈)",
+          "value": "35"
+        },
+        {
+          "label": "Photos for the area (≈)",
+          "value": "443"
+        },
+        {
+          "label": "Time between photos",
+          "value": "1.5 s"
+        },
+        {
+          "label": "Flight lines length (≈)",
+          "value": "5.26 km"
+        },
+        {
+          "label": "Time on the lines (≈)",
+          "value": "11.0 min"
+        },
+        {
+          "label": "Batteries needed (≈)",
+          "value": "1"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Approximate published values — check your camera",
+        "The mission estimate counts the flight lines only. Turns, the flight to and from the area and edge margins come on top, so plan a reserve."
+      ]
+    },
+    {
+      "id": "gsd-mission-40ha",
+      "locale": "en",
+      "input": {
+        "camera": "phantom4rtk",
+        "mode": "height",
+        "heightM": 100,
+        "frontOverlapPct": 75,
+        "sideOverlapPct": 65,
+        "areaHa": 40,
+        "speedMs": 12,
+        "minutesPerBattery": 18
+      },
+      "rows": [
+        {
+          "label": "GSD",
+          "value": "2.74 cm/px"
+        },
+        {
+          "label": "Flight height",
+          "value": "100.0 m"
+        },
+        {
+          "label": "Photo footprint on the ground",
+          "value": "150.0 × 100.0 m"
+        },
+        {
+          "label": "Distance between photos",
+          "value": "25.0 m"
+        },
+        {
+          "label": "Distance between flight lines",
+          "value": "52.5 m"
+        },
+        {
+          "label": "Photos per hectare (≈)",
+          "value": "8"
+        },
+        {
+          "label": "Photos for the area (≈)",
+          "value": "305"
+        },
+        {
+          "label": "Time between photos",
+          "value": "2.1 s"
+        },
+        {
+          "label": "Flight lines length (≈)",
+          "value": "7.62 km"
+        },
+        {
+          "label": "Time on the lines (≈)",
+          "value": "10.6 min"
+        },
+        {
+          "label": "Batteries needed (≈)",
+          "value": "1"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "The mission estimate counts the flight lines only. Turns, the flight to and from the area and edge margins come on top, so plan a reserve."
+      ]
+    },
+    {
+      "id": "gsd-no-speed",
+      "locale": "en",
+      "input": {
+        "camera": "phantom4rtk",
+        "mode": "height",
+        "heightM": 100,
+        "frontOverlapPct": 75,
+        "sideOverlapPct": 65,
+        "areaHa": 1,
+        "minutesPerBattery": 25
       },
       "rows": [
         {
@@ -47,52 +241,6 @@
       "notes": []
     },
     {
-      "id": "gsd-target",
-      "locale": "en",
-      "input": {
-        "camera": "mavic3e",
-        "mode": "gsd",
-        "targetGsdCm": 1.5,
-        "frontOverlapPct": 80,
-        "sideOverlapPct": 70,
-        "areaHa": 12.5
-      },
-      "rows": [
-        {
-          "label": "GSD",
-          "value": "1.50 cm/px"
-        },
-        {
-          "label": "Flight height",
-          "value": "56.1 m"
-        },
-        {
-          "label": "Photo footprint on the ground",
-          "value": "79.2 × 59.3 m"
-        },
-        {
-          "label": "Distance between photos",
-          "value": "11.9 m"
-        },
-        {
-          "label": "Distance between flight lines",
-          "value": "23.8 m"
-        },
-        {
-          "label": "Photos per hectare (≈)",
-          "value": "35"
-        },
-        {
-          "label": "Photos for the area (≈)",
-          "value": "443"
-        }
-      ],
-      "message": null,
-      "notes": [
-        "Approximate published values — check your camera"
-      ]
-    },
-    {
       "id": "gsd-overlap-invalid",
       "locale": "en",
       "input": {
@@ -114,7 +262,201 @@
         "heightM": 100,
         "frontOverlapPct": 75,
         "sideOverlapPct": 65,
-        "areaHa": 1
+        "areaHa": 1,
+        "speedMs": 8,
+        "minutesPerBattery": 25
+      },
+      "rows": [
+        {
+          "label": "GSD",
+          "value": "2,74 cm/px"
+        },
+        {
+          "label": "Înălțime de zbor",
+          "value": "100,0 m"
+        },
+        {
+          "label": "Suprafața acoperită de o fotografie",
+          "value": "150,0 × 100,0 m"
+        },
+        {
+          "label": "Distanța dintre fotografii",
+          "value": "25,0 m"
+        },
+        {
+          "label": "Distanța dintre liniile de zbor",
+          "value": "52,5 m"
+        },
+        {
+          "label": "Fotografii pe hectar (≈)",
+          "value": "8"
+        },
+        {
+          "label": "Fotografii pentru suprafață (≈)",
+          "value": "8"
+        },
+        {
+          "label": "Timp între fotografii",
+          "value": "3,1 s"
+        },
+        {
+          "label": "Lungimea liniilor de zbor (≈)",
+          "value": "0,19 km"
+        },
+        {
+          "label": "Timp pe linii (≈)",
+          "value": "0,4 min"
+        },
+        {
+          "label": "Baterii necesare (≈)",
+          "value": "1"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Estimarea misiunii numără doar liniile de zbor. Întoarcerile, drumul până la zonă și înapoi și marginile se adaugă, așa că planifică o rezervă."
+      ]
+    },
+    {
+      "id": "gsd-target",
+      "locale": "ro",
+      "input": {
+        "camera": "mavic3e",
+        "mode": "gsd",
+        "targetGsdCm": 1.5,
+        "frontOverlapPct": 80,
+        "sideOverlapPct": 70,
+        "areaHa": 12.5,
+        "speedMs": 8,
+        "minutesPerBattery": 25
+      },
+      "rows": [
+        {
+          "label": "GSD",
+          "value": "1,50 cm/px"
+        },
+        {
+          "label": "Înălțime de zbor",
+          "value": "56,1 m"
+        },
+        {
+          "label": "Suprafața acoperită de o fotografie",
+          "value": "79,2 × 59,3 m"
+        },
+        {
+          "label": "Distanța dintre fotografii",
+          "value": "11,9 m"
+        },
+        {
+          "label": "Distanța dintre liniile de zbor",
+          "value": "23,8 m"
+        },
+        {
+          "label": "Fotografii pe hectar (≈)",
+          "value": "35"
+        },
+        {
+          "label": "Fotografii pentru suprafață (≈)",
+          "value": "443"
+        },
+        {
+          "label": "Timp între fotografii",
+          "value": "1,5 s"
+        },
+        {
+          "label": "Lungimea liniilor de zbor (≈)",
+          "value": "5,26 km"
+        },
+        {
+          "label": "Timp pe linii (≈)",
+          "value": "11,0 min"
+        },
+        {
+          "label": "Baterii necesare (≈)",
+          "value": "1"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Valori publicate aproximative — verifică-ți camera",
+        "Estimarea misiunii numără doar liniile de zbor. Întoarcerile, drumul până la zonă și înapoi și marginile se adaugă, așa că planifică o rezervă."
+      ]
+    },
+    {
+      "id": "gsd-mission-40ha",
+      "locale": "ro",
+      "input": {
+        "camera": "phantom4rtk",
+        "mode": "height",
+        "heightM": 100,
+        "frontOverlapPct": 75,
+        "sideOverlapPct": 65,
+        "areaHa": 40,
+        "speedMs": 12,
+        "minutesPerBattery": 18
+      },
+      "rows": [
+        {
+          "label": "GSD",
+          "value": "2,74 cm/px"
+        },
+        {
+          "label": "Înălțime de zbor",
+          "value": "100,0 m"
+        },
+        {
+          "label": "Suprafața acoperită de o fotografie",
+          "value": "150,0 × 100,0 m"
+        },
+        {
+          "label": "Distanța dintre fotografii",
+          "value": "25,0 m"
+        },
+        {
+          "label": "Distanța dintre liniile de zbor",
+          "value": "52,5 m"
+        },
+        {
+          "label": "Fotografii pe hectar (≈)",
+          "value": "8"
+        },
+        {
+          "label": "Fotografii pentru suprafață (≈)",
+          "value": "305"
+        },
+        {
+          "label": "Timp între fotografii",
+          "value": "2,1 s"
+        },
+        {
+          "label": "Lungimea liniilor de zbor (≈)",
+          "value": "7,62 km"
+        },
+        {
+          "label": "Timp pe linii (≈)",
+          "value": "10,6 min"
+        },
+        {
+          "label": "Baterii necesare (≈)",
+          "value": "1"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Estimarea misiunii numără doar liniile de zbor. Întoarcerile, drumul până la zonă și înapoi și marginile se adaugă, așa că planifică o rezervă."
+      ]
+    },
+    {
+      "id": "gsd-no-speed",
+      "locale": "ro",
+      "input": {
+        "camera": "phantom4rtk",
+        "mode": "height",
+        "heightM": 100,
+        "frontOverlapPct": 75,
+        "sideOverlapPct": 65,
+        "areaHa": 1,
+        "minutesPerBattery": 25
       },
       "rows": [
         {
@@ -148,52 +490,6 @@
       ],
       "message": null,
       "notes": []
-    },
-    {
-      "id": "gsd-target",
-      "locale": "ro",
-      "input": {
-        "camera": "mavic3e",
-        "mode": "gsd",
-        "targetGsdCm": 1.5,
-        "frontOverlapPct": 80,
-        "sideOverlapPct": 70,
-        "areaHa": 12.5
-      },
-      "rows": [
-        {
-          "label": "GSD",
-          "value": "1,50 cm/px"
-        },
-        {
-          "label": "Înălțime de zbor",
-          "value": "56,1 m"
-        },
-        {
-          "label": "Suprafața acoperită de o fotografie",
-          "value": "79,2 × 59,3 m"
-        },
-        {
-          "label": "Distanța dintre fotografii",
-          "value": "11,9 m"
-        },
-        {
-          "label": "Distanța dintre liniile de zbor",
-          "value": "23,8 m"
-        },
-        {
-          "label": "Fotografii pe hectar (≈)",
-          "value": "35"
-        },
-        {
-          "label": "Fotografii pentru suprafață (≈)",
-          "value": "443"
-        }
-      ],
-      "message": null,
-      "notes": [
-        "Valori publicate aproximative — verifică-ți camera"
-      ]
     },
     {
       "id": "gsd-overlap-invalid",

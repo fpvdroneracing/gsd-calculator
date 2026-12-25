@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { flightPlan, footprint, gsdCm, heightForGsd, type CameraSpec } from "./gsd";
+import { flightPlan, footprint, gsdCm, heightForGsd, missionEstimate, type CameraSpec } from "./gsd";
 
 // Phantom 4 Pro class camera: 1-inch 13.2 mm wide sensor, 8.8 mm real focal length, 5472 px wide.
 const ONE_INCH: CameraSpec = { sensorWidthMm: 13.2, sensorHeightMm: 8.8, focalMm: 8.8, imageWidthPx: 5472, imageHeightPx: 3648 };
@@ -28,6 +28,17 @@ describe("GSD maths", () => {
     expect(p.photoSpacingM).toBeCloseTo(20, 0);
     expect(p.lineSpacingM).toBeCloseTo(45, 0);
     expect(p.photosPerHectare).toBeCloseTo(10_000 / (p.photoSpacingM * p.lineSpacingM), 8);
+  });
+  it("mission: 10 ha at 100 m, 80/70 % overlap, 5 m/s → 2.22 km of lines, 7.4 min, a photo every 4 s", () => {
+    const p = flightPlan(ONE_INCH, 100, 0.8, 0.7);
+    const m = missionEstimate(10, p, 5, 20);
+    expect(m.pathKm).toBeCloseTo(100_000 / p.lineSpacingM / 1000, 8);
+    expect(m.pathKm).toBeCloseTo(2.22, 2);
+    expect(m.flightMin).toBeCloseTo(7.41, 2);
+    expect(m.photoIntervalS).toBeCloseTo(4.0, 1);
+    expect(m.batteries).toBe(1);
+    expect(missionEstimate(100, p, 5, 20).batteries).toBe(4); // 74.1 min ÷ 20
+    expect(() => missionEstimate(10, p, 0, 20)).toThrow();
   });
   it("rejects nonsense", () => {
     expect(() => gsdCm(ONE_INCH, 0)).toThrow();

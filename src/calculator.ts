@@ -1,11 +1,11 @@
 // Generated from the fpv-calculators core (https://github.com/fpvdroneracing/fpv-calculators). Do not edit by hand.
 // Input checks, result lines with the rounding and wording of fpvdrone.racing/tools/gsd-calculator, and `report`.
-import { flightPlan, footprint, gsdCm, heightForGsd, type CameraSpec, type FlightPlan } from "./gsd.js";
+import { flightPlan, footprint, gsdCm, heightForGsd, missionEstimate, type CameraSpec, type FlightPlan, type MissionEstimate } from "./gsd.js";
 import { cameraPresets } from "./camera-presets.js";
 import { LABELS } from "./labels.js";
 import { TEXTS, type Locale } from "./texts.js";
 
-export type ComputeError = "invalid" | "overlapInvalid" | "usableInvalid";
+export type ComputeError = "invalid" | "overlapInvalid" | "usableInvalid" | "rateInvalid" | "packsInvalid";
 export type Computed<T> = { ok: true; value: T } | { ok: false; error: ComputeError };
 
 const bad = (error: ComputeError = "invalid"): { ok: false; error: ComputeError } => ({ ok: false, error });
@@ -20,6 +20,8 @@ export interface GsdInput {
   frontOverlapPct?: number; // 0–94, default 75
   sideOverlapPct?: number; // 0–94, default 65
   areaHa?: number; // default 1
+  speedMs?: number; // flight speed; with minutesPerBattery it adds the mission estimate
+  minutesPerBattery?: number; // usable minutes of one battery
 }
 
 export interface GsdResult {
@@ -29,6 +31,7 @@ export interface GsdResult {
   plan: FlightPlan;
   areaHa: number;
   photosTotal: number;
+  mission: MissionEstimate | null; // null when area, speed or minutes per battery is missing
   approximatePreset: boolean; // true when the preset's focal length is not an official figure
 }
 
@@ -64,6 +67,7 @@ export function computeGsd(i: GsdInput): Computed<GsdResult> {
       plan,
       areaHa,
       photosTotal: Math.round(plan.photosPerHectare * areaHa),
+      mission: areaHa > 0 && pos(i.speedMs) && pos(i.minutesPerBattery) ? missionEstimate(areaHa, plan, i.speedMs, i.minutesPerBattery) : null,
       approximatePreset: preset?.approximate ?? false,
     },
   };
@@ -99,8 +103,16 @@ export function gsdLines(r: GsdResult, l: Locale): Lines {
       { label: t.lineSpacing, value: `${fmt(l, r.plan.lineSpacingM, 1)} m` },
       { label: t.perHectare, value: fmt(l, Math.round(r.plan.photosPerHectare), 0) },
       { label: t.photosTotal, value: fmt(l, r.photosTotal, 0) },
+      ...(r.mission
+        ? [
+            { label: t.photoInterval, value: `${fmt(l, r.mission.photoIntervalS, 1)} s` },
+            { label: t.pathLength, value: `${fmt(l, r.mission.pathKm, 2)} km` },
+            { label: t.missionTime, value: `${fmt(l, r.mission.flightMin, 1)} min` },
+            { label: t.batteries, value: fmt(l, r.mission.batteries, 0) },
+          ]
+        : []),
     ],
-    notes: r.approximatePreset ? [t.approximate] : [],
+    notes: [...(r.approximatePreset ? [t.approximate] : []), ...(r.mission ? [t.missionNote] : [])],
   };
 }
 
