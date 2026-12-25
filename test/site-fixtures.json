@@ -1,0 +1,212 @@
+{
+  "source": "Result lines shown by the calculator on fpvdrone.racing/tools/gsd-calculator for these inputs",
+  "captured": "2026-12-25",
+  "cases": [
+    {
+      "id": "gsd-default",
+      "locale": "en",
+      "input": {
+        "camera": "phantom4rtk",
+        "mode": "height",
+        "heightM": 100,
+        "frontOverlapPct": 75,
+        "sideOverlapPct": 65,
+        "areaHa": 1
+      },
+      "rows": [
+        {
+          "label": "GSD",
+          "value": "2.74 cm/px"
+        },
+        {
+          "label": "Flight height",
+          "value": "100.0 m"
+        },
+        {
+          "label": "Photo footprint on the ground",
+          "value": "150.0 × 100.0 m"
+        },
+        {
+          "label": "Distance between photos",
+          "value": "25.0 m"
+        },
+        {
+          "label": "Distance between flight lines",
+          "value": "52.5 m"
+        },
+        {
+          "label": "Photos per hectare (≈)",
+          "value": "8"
+        },
+        {
+          "label": "Photos for the area (≈)",
+          "value": "8"
+        }
+      ],
+      "message": null,
+      "notes": []
+    },
+    {
+      "id": "gsd-target",
+      "locale": "en",
+      "input": {
+        "camera": "mavic3e",
+        "mode": "gsd",
+        "targetGsdCm": 1.5,
+        "frontOverlapPct": 80,
+        "sideOverlapPct": 70,
+        "areaHa": 12.5
+      },
+      "rows": [
+        {
+          "label": "GSD",
+          "value": "1.50 cm/px"
+        },
+        {
+          "label": "Flight height",
+          "value": "56.1 m"
+        },
+        {
+          "label": "Photo footprint on the ground",
+          "value": "79.2 × 59.3 m"
+        },
+        {
+          "label": "Distance between photos",
+          "value": "11.9 m"
+        },
+        {
+          "label": "Distance between flight lines",
+          "value": "23.8 m"
+        },
+        {
+          "label": "Photos per hectare (≈)",
+          "value": "35"
+        },
+        {
+          "label": "Photos for the area (≈)",
+          "value": "443"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Approximate published values — check your camera"
+      ]
+    },
+    {
+      "id": "gsd-overlap-invalid",
+      "locale": "en",
+      "input": {
+        "camera": "phantom4rtk",
+        "mode": "height",
+        "heightM": 100,
+        "frontOverlapPct": 97
+      },
+      "rows": [],
+      "message": "Overlap must be between 0 and 94 %.",
+      "notes": []
+    },
+    {
+      "id": "gsd-default",
+      "locale": "ro",
+      "input": {
+        "camera": "phantom4rtk",
+        "mode": "height",
+        "heightM": 100,
+        "frontOverlapPct": 75,
+        "sideOverlapPct": 65,
+        "areaHa": 1
+      },
+      "rows": [
+        {
+          "label": "GSD",
+          "value": "2,74 cm/px"
+        },
+        {
+          "label": "Înălțime de zbor",
+          "value": "100,0 m"
+        },
+        {
+          "label": "Suprafața acoperită de o fotografie",
+          "value": "150,0 × 100,0 m"
+        },
+        {
+          "label": "Distanța dintre fotografii",
+          "value": "25,0 m"
+        },
+        {
+          "label": "Distanța dintre liniile de zbor",
+          "value": "52,5 m"
+        },
+        {
+          "label": "Fotografii pe hectar (≈)",
+          "value": "8"
+        },
+        {
+          "label": "Fotografii pentru suprafață (≈)",
+          "value": "8"
+        }
+      ],
+      "message": null,
+      "notes": []
+    },
+    {
+      "id": "gsd-target",
+      "locale": "ro",
+      "input": {
+        "camera": "mavic3e",
+        "mode": "gsd",
+        "targetGsdCm": 1.5,
+        "frontOverlapPct": 80,
+        "sideOverlapPct": 70,
+        "areaHa": 12.5
+      },
+      "rows": [
+        {
+          "label": "GSD",
+          "value": "1,50 cm/px"
+        },
+        {
+          "label": "Înălțime de zbor",
+          "value": "56,1 m"
+        },
+        {
+          "label": "Suprafața acoperită de o fotografie",
+          "value": "79,2 × 59,3 m"
+        },
+        {
+          "label": "Distanța dintre fotografii",
+          "value": "11,9 m"
+        },
+        {
+          "label": "Distanța dintre liniile de zbor",
+          "value": "23,8 m"
+        },
+        {
+          "label": "Fotografii pe hectar (≈)",
+          "value": "35"
+        },
+        {
+          "label": "Fotografii pentru suprafață (≈)",
+          "value": "443"
+        }
+      ],
+      "message": null,
+      "notes": [
+        "Valori publicate aproximative — verifică-ți camera"
+      ]
+    },
+    {
+      "id": "gsd-overlap-invalid",
+      "locale": "ro",
+      "input": {
+        "camera": "phantom4rtk",
+        "mode": "height",
+        "heightM": 100,
+        "frontOverlapPct": 97
+      },
+      "rows": [],
+      "message": "Suprapunerea trebuie să fie între 0 și 94 %.",
+      "notes": []
+    }
+  ]
+}

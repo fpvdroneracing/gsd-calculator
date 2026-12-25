@@ -1,0 +1,48 @@
+{
+  "name": "gsd-calculator",
+  "version": "1.0.0",
+  "description": "Ground sample distance (GSD) calculator for drone mapping: GSD, flight height, photo footprint, spacing and photo count. TypeScript, tested, EN + RO.",
+  "type": "module",
+  "license": "MIT",
+  "author": "fpvdrone.racing (https://fpvdrone.racing/)",
+  "homepage": "https://fpvdrone.racing/tools/gsd-calculator",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fpvdroneracing/gsd-calculator.git"
+  },
+  "bugs": "https://github.com/fpvdroneracing/gsd-calculator/issues",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "drone",
+    "gsd",
+    "photogrammetry",
+    "drone-mapping",
+    "calculator",
+    "typescript"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "vitest": "4.1.9"
+  }
+}
